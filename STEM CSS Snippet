@@ -1,0 +1,544 @@
+/* ========================================= */
+/* CSS: Contenedor Ajustado - Imagen GRANDE */
+/* ========================================= */
+
+/* 1. CONFIGURACIÓN DEL CALLOUT CONTENEDOR (Se mantiene igual) */
+.Que_malote .callout[data-callout="intro"] {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-bottom: 2em !important;
+}
+
+/* Ocultar título */
+.Que_malote .callout[data-callout="intro"] .callout-title {
+    display: none !important;
+}
+
+/* 2. CREAR LAS DOS COLUMNAS - AJUSTE DE TAMAÑO */
+.Que_malote .callout[data-callout="intro"] .callout-content {
+    display: grid !important;
+    /* CAMBIO AQUÍ: La primera columna (imagen) es más ancha, la segunda (texto) más estrecha */
+    grid-template-columns: 65% 1fr; /* Imagen al 65%, texto ocupa el resto (35%) */
+    gap: 35px; /* Un poco más de espacio entre columnas para airear */
+    align-items: start; /* Texto alineado arriba */
+    position: relative;
+    padding-bottom: 25px;
+}
+
+/* 3. LA LÍNEA DIVISORIA (Se mantiene igual) */
+.Que_malote .callout[data-callout="intro"] .callout-content::after {
+    content: "";
+    grid-column: span 2; /* Que ocupe las dos columnas */
+    height: 1px;
+    background-color: #6a00d4; /* Color de la línea */
+    margin-top: 15px;
+}
+
+/* 4. AJUSTE DE IMAGEN */
+.Que_malote .callout[data-callout="intro"] img {
+    width: 100% !important; /* La imagen se expande para llenar su celda del 65% */
+    height: auto !important;
+    object-fit: cover;
+    border-radius: 8px; /* Un poco más redondeado queda mejor en grande */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Opcional: una sombra sutil le da profundidad */
+}
+
+
+
+/* ========================================= */
+/* CSS: Bloque de Desarrollo (Texto + Recurso) */
+/* ========================================= */
+
+/* 1. CONFIGURACIÓN DEL CALLOUT "desarrollo" */
+.Que_malote .callout[data-callout="desarrollo"] {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-bottom: 3em !important;
+}
+
+/* Ocultar título */
+.Que_malote .callout[data-callout="desarrollo"] .callout-title {
+    display: none !important;
+}
+
+/* 2. COLUMNAS: Texto (65%) | Recurso (35%) */
+.Que_malote .callout[data-callout="desarrollo"] .callout-content {
+    display: grid !important;
+    /* Aquí invertimos las proporciones: Texto grande primero */
+    grid-template-columns: 1fr 35%; 
+    gap: 30px;
+    align-items: start;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+/* 3. LÍNEA DIVISORIA INFERIOR */
+.Que_malote .callout[data-callout="desarrollo"] .callout-content::after {
+    content: "";
+    grid-column: span 2;
+    height: 1px;
+    background-color: #444;
+    margin-top: 20px;
+}
+
+/* 4. AJUSTE DE IMAGENES/GIFS EN LA DERECHA */
+.Que_malote .callout[data-callout="desarrollo"] img {
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 6px;
+    border: 1px solid #ffffff; /* Un borde sutil para que resalte */
+}
+
+
+/* ========================================= */
+/* 5. RECUADRO PARA FÓRMULAS (LÓGICA ACTUARIAL) */
+/* ========================================= */
+
+/* Aplicamos a bloques de math dentro de desarrollo con máxima prioridad */
+.Que_malote .callout[data-callout="desarrollo"] .math.math-block {
+    background: rgba(255, 255, 255, 0.03) !important; 
+    border: 1px solid #444 !important;
+    border-left: 4px solid #4a90e2 !important; /* Azul para fórmulas */
+    padding: 20px !important;
+    border-radius: 8px !important;
+    margin: 20px 0 !important;
+    display: block !important;
+    box-shadow: 2px 4px 10px rgba(0,0,0,0.2) !important;
+}
+
+/* Quitamos el estilo a las fórmulas que van dentro del texto (inline) */
+.Que_malote .callout[data-callout="desarrollo"] .math.math-inline {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+
+/* ========================================= */
+/* CSS: Bloque de Ejemplo con Línea Externa  */
+/* ========================================= */
+
+.Que_malote .callout[data-callout="ejemplo"] {
+    background: transparent !important;
+    border: 1px solid #444 !important;
+    padding: 0 !important;
+    display: block !important;
+    margin-bottom: 60px !important; /* Espacio para que la línea respire */
+    position: relative !important;
+    overflow: visible !important; /* Vital para que la línea se vea fuera */
+}
+
+/* 1. LÍNEA DIVISORIA EXTERNA (Fuera del cuadro) */
+.Que_malote .callout[data-callout="ejemplo"]::after {
+    content: "";
+    display: block;
+    position: absolute;
+    bottom: -30px; /* La empuja 30px hacia abajo, fuera del borde */
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #444; /* Color idéntico al de desarrollo */
+}
+
+/* 2. CONFIGURACIÓN DE TÍTULO Y CONTENIDO */
+.Que_malote .callout[data-callout="ejemplo"] .callout-title {
+    padding: 12px 20px !important;
+    border-bottom: 1px solid #333 !important;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.Que_malote .callout[data-callout="ejemplo"] .callout-content {
+    padding: 25px !important;
+}
+
+/* Ecuaciones limpias */
+.Que_malote .callout[data-callout="ejemplo"] .math-block {
+    margin: 20px 0 !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+
+
+/* ========================================= */
+/* CSS: Bloque de Conclusión (Ancho Total)   */
+/* ========================================= */
+
+/* 1. CONFIGURACIÓN DEL CALLOUT "conclusion" */
+.Que_malote .callout[data-callout="conclusion"] {
+    background: rgba(255, 255, 255, 0.03) !important; /* Un fondo muy sutil */
+    border: 1px solid #444 !important;
+    border-left: 4px solid #888 !important; /* Una barra lateral para dar énfasis */
+    padding: 20px !important;
+    margin-top: 2em !important;
+    border-radius: 8px !important;
+}
+
+/* 2. FORZAR ANCHO TOTAL (Sin columnas) */
+.Que_malote .callout[data-callout="conclusion"] .callout-content {
+    display: block !important; /* Desactiva el grid de los bloques anteriores */
+    columns: 1 !important;
+}
+
+/* Título de la conclusión (opcional mostrarlo) */
+.Que_malote .callout[data-callout="conclusion"] .callout-title {
+    display: flex !important; /* Aquí sí mostramos el título para que diga "Conclusión" */
+    color: #ccc;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    border: none !important;
+}
+
+
+/* AJUSTE PARA EL BLOQUE DE GRÁFICA INTERACTIVA */
+.Que_malote .callout-content .internal-embed.custom-frames-embed {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 350px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #444;
+    background: #fff; /* Fondo blanco para que la gráfica resalte si es necesario */
+}
+
+/* Forzar que el iframe o webview ocupe todo el espacio de la columna */
+.custom-frames-embed iframe, 
+.custom-frames-embed webview {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.Que_malote .callout[data-callout="conclusion"] .callout-icon {
+    display: none !important; /* Pero ocultamos el icono para que sea minimalista */
+}
+
+/* ========================================= */
+/* CSS: REMATE FINAL (Doble Línea Exterior)  */
+/* ========================================= */
+
+/* 1. Asegurar que el cuadro no corte las líneas */
+.Que_malote .callout[data-callout="conclusion"] {
+    position: relative !important;
+    margin-bottom: 100px !important; /* Más espacio al final de la nota */
+    overflow: visible !important; /* Indispensable para ver las líneas fuera */
+}
+
+/* 2. Diseño de la doble línea con más separación */
+.Que_malote .callout[data-callout="conclusion"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    
+    /* BAJAMOS LAS LÍNEAS (Ajusta este número si las quieres más lejos) */
+    bottom: -60px; 
+    
+    /* ESPACIO ENTRE LÍNEAS (Aumentado a 15px para que se note la diferencia) */
+    height: 15px; 
+    
+    /* Estilo de las líneas */
+    border-top: 1px solid #444; 
+    border-bottom: 1px solid #444;
+    
+    display: block !important;
+    pointer-events: none;
+}
+
+
+/* ========================================= */
+/* APARTADO: ESCALA Y SIMETRÍA REFINADA      */
+/* ========================================= */
+
+/* 1. AJUSTE DE TAMAÑO DE FUENTE GENERAL */
+.Que_malote, 
+.Que_malote .callout-content {
+    /* Reducimos un poco el tamaño para que se vea más técnico y elegante */
+    font-size: 0.94em !important; 
+    line-height: 1.6 !important;
+}
+
+/* 2. IMAGEN DE INICIO: MÁS GRANDE Y SIMÉTRICA */
+.Que_malote .callout[data-callout="intro"] .callout-content {
+    /* Proporción 68% imagen - resto texto para dar jerarquía a la gráfica */
+    grid-template-columns: 68% 1fr !important; 
+    gap: 40px !important;
+    /* Alineación central para que el texto no "flote" arriba de la imagen grande */
+    align-items: center !important; 
+}
+
+/* 3. CONSISTENCIA EN BLOQUES DE DESARROLLO */
+.Que_malote .callout[data-callout="desarrollo"] .callout-content {
+    /* Mantenemos el mismo Gap para que los márgenes internos sean iguales en toda la nota */
+    gap: 40px !important;
+    align-items: center !important;
+}
+
+/* 4. REFINAMIENTO DE LA IMAGEN (Sombras y Bordes) */
+.Que_malote img {
+    /* Eliminamos el borde sólido para que la imagen "respire" */
+    border: none !important;
+    /* Una sombra más suave y extendida para dar profundidad sin ensuciar */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25) !important;
+    max-width: 100%;
+    height: auto;
+}
+
+/* 5. MEJORA DE LOS TÍTULOS (Más compactos) */
+.Que_malote h1, .Que_malote h2, .Que_malote h3 {
+    margin-bottom: 0.5em !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* 6. JUSTIFICACIÓN Y CONTROL DE PÁRRAFOS */
+.Que_malote p {
+    text-align: justify;
+    margin-bottom: 1em !important;
+    /* Evita que las palabras se corten de forma extraña */
+    hyphens: auto;
+}
+
+
+
+/* ============================================================ */
+/* EXTENSIÓN: IDENTIDAD VISUAL STEM (REMPLAZO LÍNEA 309+)       */
+/* ============================================================ */
+
+/* 1. DEFINICIÓN DINÁMICA DE COLORES */
+.theme-dark .Que_malote {
+    --accent: #a371f7;            /* Títulos Morados (Se mantienen) */
+    --bold-green: #3fb950;        /* Verde Neón anterior (Restaurado) */
+    --divider-line: #444444;      /* Líneas Grises (Restauradas) */
+    --bg-callout: rgba(255, 255, 255, 0.03); /* Fondo oscuro neutro */
+    --border-subtle: #333333;
+    --text-main: #e0e0e0;
+}
+
+.theme-light .Que_malote {
+    --accent: #d73a49;            /* Rojo para Claro (Sin cambios) */
+    --bold-green: #22863a;        /* Verde Bosque */
+    --divider-line: #d1d5db;
+    --bg-callout: rgba(0, 0, 0, 0.02);
+    --border-subtle: #d1d5db;
+    --text-main: #1f2328;
+}
+
+/* 2. APLICACIÓN DE TIPOGRAFÍA Y TEXTO */
+.Que_malote, 
+.Que_malote .callout-content, 
+.Que_malote .callout-title {
+    font-family: 'IBM Plex Serif', serif !important;
+    color: var(--text-main) !important;
+}
+
+/* Títulos con el color del tema */
+.Que_malote h1, .Que_malote h2, .Que_malote h3, .Que_malote .callout-title {
+    color: var(--accent) !important;
+}
+
+/* Negritas en el Verde preferido */
+.Que_malote strong, .Que_malote b {
+    color: var(--bold-green) !important;
+    font-weight: 600;
+}
+
+/* 3. CONTROL DE TODAS LAS LÍNEAS DIVISORIAS (Neutrales) */
+.Que_malote .callout[data-callout="intro"] .callout-content::after,
+.Que_malote .callout[data-callout="desarrollo"] .callout-content::after,
+.Que_malote .callout[data-callout="ejemplo"]::after {
+    background-color: var(--divider-line) !important;
+    height: 1px !important;
+}
+
+/* Doble línea final de la Conclusión */
+.Que_malote .callout[data-callout="conclusion"]::after {
+    border-top: 1px solid var(--divider-line) !important;
+    border-bottom: 1px solid var(--divider-line) !important;
+}
+
+/* 4. FORMATO DE RECUADROS (Minimalistas) */
+
+/* Bloque de Ecuaciones */
+.Que_malote .callout[data-callout="desarrollo"] .math.math-block {
+    background: var(--bg-callout) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-left: 4px solid var(--accent) !important;
+    padding: 20px !important;
+}
+
+/* Bloque de Ejemplo */
+.Que_malote .callout[data-callout="ejemplo"] {
+    background: var(--bg-callout) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-top: 3px solid var(--accent) !important;
+}
+
+.Que_malote .callout[data-callout="ejemplo"] .callout-title {
+    border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+/* Bloque de Conclusión */
+.Que_malote .callout[data-callout="conclusion"] {
+    background: var(--bg-callout) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-left: 5px solid var(--accent) !important;
+}
+
+/* 5. SOLUCIÓN RESPONSIVA (Tablet y Laptop) */
+@media screen and (max-width: 1100px) {
+    .Que_malote .callout[data-callout="intro"] .callout-content,
+    .Que_malote .callout[data-callout="desarrollo"] .callout-content {
+        grid-template-columns: 1fr !important;
+        gap: 25px !important;
+    }
+}
+
+/* ========================================= */
+/* AJUSTES FINALES: LÍNEAS E ICONOS          */
+/* ========================================= */
+
+/* 1. ELIMINAR EL LÁPIZ AZUL (Y TODOS LOS ICONOS) */
+.Que_malote .callout-icon {
+    display: none !important;
+}
+
+/* 2. PINTAR LA PRIMERA LÍNEA (INTRO) CON CONTRASTE */
+/* Ajusta el color aquí según tu preferencia de contraste */
+.theme-dark .Que_malote .callout[data-callout="intro"] .callout-content::after {
+    background-color: #3fb950 !important; /* Cian para Modo Oscuro */
+    height: 1.5px !important;
+}
+  
+  .theme-dark .Que_malote .callout[data-callout="desarrollo"] .callout-content::after {
+    background-color: #3fb950 !important; /* Cian para Modo Oscuro */
+    height: 1.5px !important;
+}
+  
+/* 1. LÍNEA DEL BLOQUE DE EJEMPLO (EXTERNA) */
+.theme-dark .Que_malote .callout[data-callout="ejemplo"]::after {
+    background-color: #3fb950 !important;
+    height: 1.5px !important;
+    opacity: 1 !important;
+}
+
+
+/* CAMBIAR EL RELLENO ENTRE LAS DOS LÍNEAS FINALES */
+.theme-dark .Que_malote .callout[data-callout="conclusion"]::after {
+    /* El color de las líneas (bordes) */
+    border-top: 1px solid #3fb950 !important; 
+    border-bottom: 1px solid #3fb950 !important;
+    
+    /* EL RELLENO: Cambia este color al que más te guste */
+    /* Usar un verde con transparencia (rgba) queda muy bien */
+    background-color: rgba(63, 185, 80, 0.1) !important; 
+    
+    opacity: 1 !important;
+}
+
+
+
+.theme-light .Que_malote .callout[data-callout="intro"] .callout-content::after {
+    background-color: #0969da !important; /* Azul Rey para Modo Claro */
+    height: 1.5px !important;
+}
+
+.theme-light .Que_malote .callout[data-callout="desarrollo"] .callout-content::after {
+    background-color: #0969da !important; /* Cian para Modo Oscuro */
+    height: 1.5px !important;
+}
+  
+/* 1. LÍNEA DEL BLOQUE DE EJEMPLO (EXTERNA) */
+.theme-light .Que_malote .callout[data-callout="ejemplo"]::after {
+    background-color: #0969da !important;
+    height: 1.5px !important;
+    opacity: 1 !important;
+}
+
+
+/* CAMBIAR EL RELLENO ENTRE LAS DOS LÍNEAS FINALES */
+.theme-light .Que_malote .callout[data-callout="conclusion"]::after {
+    /* El color de las líneas (bordes) */
+    border-top: 1px solid #0969da !important; 
+    border-bottom: 1px solid #0969da !important;
+    
+    /* EL RELLENO: Cambia este color al que más te guste */
+    /* Usar un verde con transparencia (rgba) queda muy bien */
+    background-color: #0969da !important; 
+    
+    opacity: 1 !important;
+    
+    
+    
+    /* ============================================================ */
+/* PARCHE QUIRÚRGICO V5: TIPOGRAFÍA DINÁMICA + EQUILIBRIO VISUAL */
+/* ============================================================ */
+
+/* --- 1. BLOQUE INTRO: 65% Imagen + Texto Legible --- */
+@media screen and (max-width: 1024px) {
+    .Que_malote .callout[data-callout="intro"] .callout-content {
+        /* Mantenemos tu proporción favorita */
+        grid-template-columns: 65% minmax(140px, 1fr) !important;
+        gap: 35px !important; /* Un poco más de aire para estética */
+        align-items: center !important; 
+    }
+
+    /* Ajuste de letra específico para que no se vea "chica" en la columna estrecha */
+    .Que_malote .callout[data-callout="intro"] p {
+        font-size: 1.05em !important; /* Subimos un poco el tamaño */
+        line-height: 1.6 !important;  /* Abrimos el interlineado para que sea cómodo */
+        text-wrap: pretty;
+    }
+}
+
+/* --- 2. BLOQUE DESARROLLO: Texto (1fr) | Recurso (35%) --- */
+.Que_malote .callout[data-callout="desarrollo"] .callout-content {
+    grid-template-columns: minmax(0, 1fr) 35% !important; 
+    gap: 35px !important;
+    align-items: center !important;
+}
+
+/* --- 3. REGLAS DE AJUSTE AUTOMÁTICO (TIPOGRAFÍA) --- */
+
+/* Evita que las palabras se amontonen (el error de las letras en fila) */
+.Que_malote .callout-content > * {
+    min-width: 0 !important;
+}
+
+/* Cuando la pantalla es muy estrecha (Tablet en Vertical) */
+@media screen and (max-width: 900px) {
+    .Que_malote p {
+        /* Ajustamos para que el texto tenga el mismo "peso" visual que la imagen */
+        font-size: 1.02em !important;
+        line-height: 1.55 !important;
+        text-align: left !important;
+        margin-bottom: 0.8em !important;
+    }
+    
+    /* Reducimos ligeramente el gap si el dispositivo es muy angosto */
+    .Que_malote .callout-content {
+        gap: 25px !important;
+    }
+}
+
+/* --- 4. SEGUROS DE IMAGEN Y MATEMÁTICAS --- */
+
+.Que_malote img {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    border-radius: 10px !important; /* Bordes un poco más suaves */
+}
+
+.Que_malote .math-block {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    font-size: 0.95em !important; /* Las fórmulas un pelín más compactas para que no corten */
+}
+
+}
