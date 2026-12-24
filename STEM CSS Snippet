@@ -1,15 +1,16 @@
 /* ============================================================ */
-/* STEM STUDY FORMAT v6 — Responsivo (Desktop, Tablet y Móvil)  */
+/* STEM STUDY FORMAT v6.2 — Responsivo (Desktop, Tablet, Móvil) */
 /* Compatible con Obsidian + Quartz (GitHub Pages)              */
 /* ============================================================ */
 
 /* 1. PALETA DINÁMICA */
 .theme-dark .Que_malote,
 :root[saved-theme="dark"] .Que_malote {
-    --accent: #a371f7;
-    --bold-green: #3fb950;
-    --divider-line: #3fb950;
-    --divider-fill: rgba(63, 185, 80, 0.1);
+    --accent: #a371f7;                      /* Títulos y acentos morados */
+    --bold-green: #3fb950;                  /* Negritas en verde */
+    --italic-color: #f85149;                /* Cursivas en rojo */
+    --divider-line: #3fb950;                /* Líneas divisorias */
+    --divider-fill: rgba(63, 185, 80, 0.1); /* Relleno doble línea final */
     --bg-callout: rgba(255, 255, 255, 0.03);
     --border-subtle: #333333;
     --text-main: #e0e0e0;
@@ -17,16 +18,17 @@
 
 .theme-light .Que_malote,
 :root[saved-theme="light"] .Que_malote {
-    --accent: #d73a49;
-    --bold-green: #22863a;
-    --divider-line: #0969da;
-    --divider-fill: rgba(9, 105, 218, 0.1);
+    --accent: #d73a49;                      /* Títulos en rojo */
+    --bold-green: #22863a;                  /* Negritas en verde bosque */
+    --italic-color: #8250df;                /* Cursivas en morado */
+    --divider-line: #0969da;                /* Líneas divisorias en azul rey */
+    --divider-fill: rgba(9, 105, 218, 0.1); /* Relleno doble línea final */
     --bg-callout: rgba(0, 0, 0, 0.02);
     --border-subtle: #d1d5db;
     --text-main: #1f2328;
 }
 
-/* 2. TIPOGRAFÍA BASE Y PROTECCIÓN DE CÓDIGO */
+/* 2. TIPOGRAFÍA BASE, CURSIVAS Y PROTECCIÓN DE CÓDIGO */
 .Que_malote,
 .Que_malote .callout-content,
 .Que_malote .callout-title {
@@ -59,9 +61,16 @@
 }
 
 .Que_malote strong,
-.Que_malote b {
+.Que_malote b,
+.Que_malote .cm-strong {
     color: var(--bold-green) !important;
     font-weight: 600;
+}
+
+.Que_malote em,
+.Que_malote .cm-em {
+    color: var(--italic-color) !important;
+    font-style: italic;
 }
 
 .Que_malote p {
@@ -75,7 +84,7 @@
     display: none !important;
 }
 
-/* Evita que texto, tablas o código rompan el ancho de las columnas */
+/* Evita que texto, tablas o código rompan las columnas del grid */
 .Que_malote .callout-content > * {
     min-width: 0 !important;
     max-width: 100%;
@@ -90,7 +99,7 @@
     container-name: stem-grid;
 }
 
-/* 3. BLOQUE INTRO: Imagen grande | Texto */
+/* 3. BLOQUE INTRO: Imagen grande (65%) | Texto (35%) */
 .Que_malote .callout[data-callout="intro"] {
     background: transparent !important;
     border: none !important;
@@ -114,13 +123,13 @@
 
 .Que_malote .callout[data-callout="intro"] .callout-content::after {
     content: "";
-    grid-column: 1 / -1; /* Abarca todas las columnas activas sin crear columnas fantasma */
+    grid-column: 1 / -1;
     height: 1.5px !important;
     background-color: var(--divider-line) !important;
     margin-top: 14px;
 }
 
-/* 4. BLOQUE DESARROLLO: Texto | Recurso/Gráfica */
+/* 4. BLOQUE DESARROLLO: Texto (56%) | Fórmula o Recurso (44%) */
 .Que_malote .callout[data-callout="desarrollo"] {
     background: transparent !important;
     border: none !important;
@@ -135,8 +144,8 @@
 
 .Que_malote .callout[data-callout="desarrollo"] .callout-content {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) 36% !important;
-    gap: 34px !important;
+    grid-template-columns: minmax(0, 1fr) 44% !important;
+    gap: 32px !important;
     align-items: center !important;
     position: relative;
     padding-bottom: 20px;
@@ -272,7 +281,7 @@
     overflow-x: auto !important;
     overflow-y: hidden !important;
     box-sizing: border-box;
-    font-size: 0.95em !important;
+    font-size: 0.88em !important;
     -webkit-overflow-scrolling: touch;
 }
 
@@ -296,20 +305,18 @@
 /* 8. RESPONSIVO REAL BASADO EN ANCHO DEL BLOQUE (@container)   */
 /* ============================================================ */
 
-/* Nivel 1: Tablet en horizontal / nota mediana (580px a 780px reales) */
+/* Nivel 1: Tablet horizontal / nota con panel lateral (580px a 780px reales) */
 @container stem-grid (max-width: 780px) {
     .callout-content {
         gap: 24px !important;
     }
 
-    .callout[data-callout="intro"] .callout-content,
     .Que_malote .callout[data-callout="intro"] .callout-content {
         grid-template-columns: 56% minmax(0, 1fr) !important;
     }
 
-    .callout[data-callout="desarrollo"] .callout-content,
     .Que_malote .callout[data-callout="desarrollo"] .callout-content {
-        grid-template-columns: minmax(0, 1fr) 42% !important;
+        grid-template-columns: minmax(0, 1fr) 46% !important;
     }
 
     p {
@@ -319,91 +326,5 @@
 
 /* Nivel 2: Tablet pequeña, vertical, pantalla dividida o celular (< 580px reales) */
 @container stem-grid (max-width: 580px) {
-    .callout-content,
     .Que_malote .callout[data-callout="intro"] .callout-content,
-    .Que_malote .callout[data-callout="desarrollo"] .callout-content {
-        grid-template-columns: 1fr !important;
-        gap: 18px !important;
-        align-items: start !important;
-        padding-bottom: 16px;
-    }
-
-    p {
-        text-align: left !important;
-    }
-}
-
-/* ============================================================ */
-/* 9. AJUSTES DE ERGONOMÍA PARA TABLETS PEQUEÑAS Y CELULARES    */
-/* ============================================================ */
-
-/* Tablets pequeñas y verticales */
-@media screen and (max-width: 820px) {
-    .Que_malote,
-    .Que_malote .callout-content {
-        font-size: 1em !important;
-        line-height: 1.58 !important;
-    }
-
-    .Que_malote p {
-        text-align: left !important;
-        hyphens: none;
-    }
-
-    .Que_malote .callout[data-callout="ejemplo"] .callout-content {
-        padding: 18px !important;
-    }
-
-    .Que_malote .callout[data-callout="desarrollo"] .math.math-block,
-    .Que_malote .callout[data-callout="desarrollo"] .katex-display {
-        padding: 14px !important;
-    }
-
-    .Que_malote .callout-content .internal-embed.custom-frames-embed {
-        min-height: 260px;
-    }
-}
-
-/* Celulares (< 520px) */
-@media screen and (max-width: 520px) {
-    .Que_malote .callout[data-callout="intro"],
-    .Que_malote .callout[data-callout="desarrollo"] {
-        margin-bottom: 1.8em !important;
-    }
-
-    .Que_malote .callout[data-callout="ejemplo"] {
-        margin-bottom: 42px !important;
-    }
-
-    .Que_malote .callout[data-callout="ejemplo"]::after {
-        bottom: -21px;
-    }
-
-    .Que_malote .callout[data-callout="ejemplo"] .callout-title {
-        padding: 10px 14px !important;
-    }
-
-    .Que_malote .callout[data-callout="ejemplo"] .callout-content,
-    .Que_malote .callout[data-callout="conclusion"] {
-        padding: 14px !important;
-    }
-
-    .Que_malote .callout[data-callout="conclusion"] {
-        margin-bottom: 64px !important;
-    }
-
-    .Que_malote .callout[data-callout="conclusion"]::after {
-        bottom: -36px;
-        height: 10px;
-    }
-
-    .Que_malote .math-block,
-    .Que_malote .katex-display {
-        font-size: 0.9em !important;
-    }
-
-    .Que_malote img {
-        border-radius: 8px !important;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22) !important;
-    }
-}
+    .Que_malote
